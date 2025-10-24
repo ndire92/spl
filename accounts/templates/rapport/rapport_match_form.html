@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width: 900px; margin: 2rem auto; padding: 2rem; background: #f9f9f9; border-radius: 12px; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
+  <h1 style="text-align:center; color:#1a237e;">🧑‍⚖️ Rapport de match</h1>
+
+  <h3 style="text-align:center; margin-top:0.5rem;">{{ match.equipe_domicile }} ⚽ vs ⚽ {{ match.equipe_exterieur }}</h3>
+  <hr style="margin:1rem 0;">
+
+  <form method="POST">
+    {% csrf_token %}
+
+    <!-- Informations générales -->
+    <div style="background:#e8eaf6; padding:1rem; border-radius:8px; margin-bottom:1.5rem;">
+      <h2 style="color:#303f9f;">📋 Informations générales</h2>*
+      {{ match.arbitre_1 }} - {{ match.assistant_1 }} - {{ match.assistant_2 }}
+      
+      {{ form.as_p }}
+    </div>
+
+    <!-- Sanctions -->
+    <div style="background:#fff3e0; padding:1rem; border-radius:8px; margin-bottom:1.5rem;">
+      <h2 style="color:#ef6c00;">🟥 Sanctions disciplinaires</h2>
+      {{ sanctions_formset.management_form }}
+      <table style="width:100%; border-collapse:collapse; margin-top:0.5rem;">
+        <thead>
+          <tr style="background:#ffe0b2;">
+            <th style="padding:0.5rem; border:1px solid #ccc;">Joueur</th>
+            <th style="padding:0.5rem; border:1px solid #ccc;">Équipe</th>
+            <th style="padding:0.5rem; border:1px solid #ccc;">Type de sanction</th>
+            <th style="padding:0.5rem; border:1px solid #ccc;">Minute</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for form in sanctions_formset %}
+          <tr>
+            <td style="border:1px solid #ccc;">{{ form.nom }}</td>
+            <td style="border:1px solid #ccc;">{{ form.equipe }}</td>
+            <td style="border:1px solid #ccc;">{{ form.type_sanction }}</td>
+            <td style="border:1px solid #ccc;">{{ form.minute }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Buts -->
+    <div style="background:#e8f5e9; padding:1rem; border-radius:8px; margin-bottom:1.5rem;">
+      <h2 style="color:#2e7d32;">⚽ Buts</h2>
+      {{ buts_formset.management_form }}
+      <table style="width:100%; border-collapse:collapse; margin-top:0.5rem;">
+        <thead>
+          <tr style="background:#c8e6c9;">
+            <th style="padding:0.5rem; border:1px solid #ccc;">Joueur</th>
+            <th style="padding:0.5rem; border:1px solid #ccc;">Équipe</th>
+            <th style="padding:0.5rem; border:1px solid #ccc;">Minute</th>
+            <th style="padding:0.5rem; border:1px solid #ccc;">Type (penalty, csc...)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for form in buts_formset %}
+          <tr>
+            <td style="border:1px solid #ccc;">{{ form.nom }}</td>
+            <td style="border:1px solid #ccc;">{{ form.equipe }}</td>
+            <td style="border:1px solid #ccc;">{{ form.minute }}</td>
+            <td style="border:1px solid #ccc;">{{ form.type_but }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Remplacements -->
+    <div style="background:#f3e5f5; padding:1rem; border-radius:8px; margin-bottom:1.5rem;">
+      <h2 style="color:#6a1b9a;">🔄 Remplacements</h2>
+      {{ remplacements_formset.management_form }}
+      <table style="width:100%; border-collapse:collapse; margin-top:0.5rem;">
+        <thead>
+          <tr style="background:#e1bee7;">
+            <th style="padding:0.5rem; border:1px solid #ccc;">Joueur sortant</th>
+            <th style="padding:0.5rem; border:1px solid #ccc;">Joueur entrant</th>
+            <th style="padding:0.5rem; border:1px solid #ccc;">Équipe</th>
+            <th style="padding:0.5rem; border:1px solid #ccc;">Minute</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for form in remplacements_formset %}
+          <tr>
+            <td style="border:1px solid #ccc;">{{ form.joueur_sortant }}</td>
+            <td style="border:1px solid #ccc;">{{ form.joueur_entrant }}</td>
+            <td style="border:1px solid #ccc;">{{ form.equipe }}</td>
+            <td style="border:1px solid #ccc;">{{ form.minute }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Bouton -->
+    <div style="text-align:center; margin-top:2rem;">
+      <button type="submit" style="background:#1a237e; color:white; padding:0.8rem 2rem; border:none; border-radius:8px; font-size:1rem; cursor:pointer;">
+        💾 Enregistrer le rapport
+      </button>
+    </div>
+  </form>
+</div>
+{% endblock %}

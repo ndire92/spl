@@ -1,0 +1,118 @@
+
+{% extends 'base.html' %}
+
+{% block title %}🏆 Dashboard Arbitre{% endblock %}
+
+{% block content %}
+
+<h2 style="color:#004080;">Bienvenue {{ request.user.get_full_name }} 👋</h2>
+<p>Voici vos affectations et rapports de matchs.</p>
+
+<!-- Compteurs -->
+<div style="display:flex; gap:1rem; flex-wrap:wrap; margin:2rem 0;">
+  <div style="background:#004080; color:white; padding:1rem; border-radius:8px; flex:1; text-align:center;">
+    <h3>{{ total_matchs }}</h3>
+    <p>Total matchs arbitrés</p>
+  </div>
+  <div style="background:#007bff; color:white; padding:1rem; border-radius:8px; flex:1; text-align:center;">
+    <h3>{{ count_arbitre }}</h3>
+    <p>Comme arbitre principal</p>
+  </div>
+  <div style="background:#17a2b8; color:white; padding:1rem; border-radius:8px; flex:1; text-align:center;">
+    <h3>{{ count_assistant_1|add:count_assistant_2 }}</h3>
+    <p>Comme arbitre assistant</p>
+  </div>
+  <div style="background:#28a745; color:white; padding:1rem; border-radius:8px; flex:1; text-align:center;">
+    <h3>{{ matchs_termines|length }}</h3>
+    <p>Déjà terminés</p>
+  </div>
+</div>
+
+<!-- Boutons de catégories -->
+<div class="categorie-buttons" style="margin:1rem 0; display:flex; flex-wrap:wrap; gap:0.5rem;">
+  {% for code, label in categories %}
+    <form method="GET" style="display:inline;">
+      <input type="hidden" name="categorie" value="{{ code }}">
+      <button type="submit" style="padding:0.5rem 1rem; border:1px solid #004080; background:{% if request.GET.categorie == code %}#004080{% else %}white{% endif %}; color:{% if request.GET.categorie == code %}white{% else %}#004080{% endif %}; border-radius:4px; cursor:pointer;">
+        {{ label }}
+      </button>
+    </form>
+  {% endfor %}
+</div>
+
+<!-- Grille des équipes -->
+<div class="equipe-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(200px,1fr)); gap:1rem;">
+  {% for equipe in equipes %}
+    <div class="equipe-card" style="background:white; border:1px solid #ddd; border-radius:8px; padding:1rem; text-align:center; box-shadow:0 2px 4px rgba(0,0,0,0.1);">
+      <h3 style="margin-bottom:0.5rem; color:#004080;">{{ equipe.nom }}</h3>
+      <span style="background:#ffc107; color:#000; padding:0.2rem 0.5rem; border-radius:4px; font-size:0.85rem;">{{ equipe.get_categorie_display }}</span>
+      <div style="margin-top:0.5rem;">
+        <a href="{% url 'details_equipe' equipe.id %}" style="background:#28a745; color:white; padding:0.3rem 0.6rem; border-radius:4px; text-decoration:none;">🔍 Détails</a>
+      </div>
+    </div>
+  {% empty %}
+    <p style="text-align:center; color:#777;">Aucune équipe trouvée.</p>
+  {% endfor %}
+</div>
+
+<!-- Matchs à venir -->
+<h3 style="margin-top:2rem;">📅 Matchs à venir</h3>
+<table style="width:100%; border-collapse:collapse; text-align:center;">
+  <thead style="background:#004080; color:white;">
+    <tr>
+      <th>Équipe Domicile</th>
+      <th>Équipe Extérieur</th>
+      <th>Date</th>
+      <th>Heure</th>
+      <th>Lieu</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for match in matchs_a_venir %}
+    <tr style="border-bottom:1px solid #ddd;">
+      <td>{{ match.equipe_domicile.nom }}</td>
+      <td>{{ match.equipe_exterieur.nom }}</td>
+      <td>{{ match.date|date:"d/m/Y" }}</td>
+      <td>{{ match.heure|time:"H:i" }}</td>
+      <td>{{ match.ville }}</td>
+      <td>
+        <a href="{% url 'creer_rapport_match' match.id %}" style="background:#28a745; color:white; padding:0.3rem 0.6rem; border-radius:4px; text-decoration:none;">📝 Créer rapport</a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="6" style="text-align:center;">Aucun match à venir</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<!-- Matchs terminés -->
+<h3 style="margin-top:2rem;">✅ Matchs terminés</h3>
+<table style="width:100%; border-collapse:collapse; text-align:center;">
+  <thead style="background:#28a745; color:white;">
+    <tr>
+      <th>Équipe Domicile</th>
+      <th>Équipe Extérieur</th>
+      <th>Date</th>
+      <th>Résultat</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for match in matchs_termines %}
+    <tr style="border-bottom:1px solid #ddd;">
+      <td>{{ match.equipe_domicile.nom }}</td>
+      <td>{{ match.equipe_exterieur.nom }}</td>
+      <td>{{ match.date|date:"d/m/Y" }}</td>
+      <td>{{ match.score_a }} - {{ match.score_b }}</td>
+      <td>
+        <a href="" style="background:#004080; color:white; padding:0.3rem 0.6rem; border-radius:4px; text-decoration:none;">📄 Voir rapport</a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5" style="text-align:center;">Aucun match terminé</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

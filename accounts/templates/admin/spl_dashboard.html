@@ -1,0 +1,117 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>🏟️ Dashboard SPL</title>
+  <link rel="stylesheet" href="{% static 'css/spl.css' %}">
+</head>
+<body>
+  <header class="spl-header">
+      <!-- Logo -->
+  <div class="logo">
+    <a href="{% url 'spl_dashboard' %}">
+      <img src="{% static 'images/logo_spl.png' %}" alt="Fédération Sénégalaise de Football" style="height:50px;">
+    </a>
+  </div>
+<div class="notification">
+
+    <a href="{% url 'admin_pending_users' %}" class="bell">
+    🔔
+    {% if pending_users|length > 0 %}
+      <span class="badge">{{ pending_users|length }}</span>
+    {% endif %}
+</a>
+
+</div>
+
+<style>
+.bell {
+  position: relative;
+  display: inline-block;
+  font-size: 24px;
+  text-decoration: none;
+}
+.badge {
+  position: absolute;
+  top: -5px;
+  right: -10px;
+  background: red;
+  color: white;
+  border-radius: 50%;
+  padding: 2px 6px;
+  font-size: 12px;
+  font-weight: bold;
+}
+</style>
+
+    <nav>
+      <a href="{% url 'spl_dashboard' %}">🏠 Tableau du Bureau</a>
+      <a href="{% url 'liste_equipes' %}">⚽ Équipes</a>
+      <a href="{% url 'membres_par_equipe' %}">👥 Membres</a>
+      <a href="{% url 'liste_match' %}">📅 Matches</a>
+      <a href="{% url 'admin_dashboard' %}">🧑 Utilisateurs</a>
+      
+    </nav>
+    <div class="user-info">Connecté : {{ request.user.get_full_name }}</div>
+  </header>
+{% if pending_users_count > 0 %}
+  <div>
+    🔔 {{ pending_users_count }} utilisateur(s) en attente d'activation
+  </div>
+{% endif %}
+
+
+  <section class="spl-stats">
+    <div class="stat-card blue">⚽ ÉQUIPES<br><strong>{{ stats.equipes }}</strong></div>
+    <div class="stat-card orange">📅 MATCHS<br><strong>{{ stats.matchs }}</strong></div>
+    <div class="stat-card green">🧑‍💼 UTILISATEURS<br><strong>{{ stats.utilisateurs }}</strong></div>
+  </section>
+
+<section class="weekend-section" style="display:flex; gap:2rem; align-items:flex-start; margin-top:2rem;">
+  <!-- Slider Matchs -->
+  <div class="weekend-matches" style="flex:1; position:relative;">
+    <h2>📅 Matches du week-end</h2>
+    <button class="slider-btn prev-btn" style="position:absolute; left:0; top:40%; z-index:10;">◀</button>
+    <div class="slider-track" style="display:flex; overflow-x:auto; gap:1rem; scroll-behavior:smooth; padding:1rem 2rem;">
+      {% for match in weekend_matches %}
+        <div class="match-card" style="min-width:250px; background:white; border-radius:8px; padding:1rem; box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+          <div class="teams" style="text-align:center; font-weight:bold;">
+            <span>{{ match.equipe_a.nom }}</span>
+            <strong>{{ match.score_a }} - {{ match.score_b }}</strong>
+            <span>{{ match.equipe_b.nom }}</span>
+          </div>
+          <div class="details" style="text-align:center; font-size:0.85rem; color:#555;">
+            <span>📍 {{ match.ville }} - {{ match.stade }}</span>
+            <span>🕒 {{ match.date|date:"d/m/Y" }} à {{ match.heure|time:"H:i" }}</span>
+            <span>🎖️ {{ match.statut }}</span>
+          </div>
+        </div>
+      {% empty %}
+        <p>Aucun match prévu ce week-end.</p>
+      {% endfor %}
+    </div>
+    <button class="slider-btn next-btn" style="position:absolute; right:0; top:40%; z-index:10;">▶</button>
+  </div>
+
+  <!-- Image Stade -->
+  <div class="stadium-image" style="flex:1;">
+    <img src="{% static 'images/stade_spl.jpg' %}" alt="Stade SPL" style="width:100%; border-radius:12px; object-fit:cover;">
+  </div>
+</section>
+
+<script>
+const track = document.querySelector('.slider-track');
+const prevBtn = document.querySelector('.prev-btn');
+const nextBtn = document.querySelector('.next-btn');
+
+prevBtn.addEventListener('click', () => {
+  track.scrollBy({ left: -300, behavior: 'smooth' });
+});
+
+nextBtn.addEventListener('click', () => {
+  track.scrollBy({ left: 300, behavior: 'smooth' });
+});
+</script>
+</body>
+</html>

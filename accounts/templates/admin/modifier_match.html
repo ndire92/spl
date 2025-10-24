@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}✏️ Modifier le match{% endblock %}
+
+{% block content %}
+<div style="max-width:800px; margin:2rem auto; background:white; padding:2rem; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.1);">
+  <h2 style="color:#004080; text-align:center; margin-bottom:1.5rem;">✏️ Modifier le Match</h2>
+
+  <form method="POST" style="display:grid; grid-template-columns: repeat(2, 1fr); gap:1rem;">
+    {% csrf_token %}
+    
+    {% for field in form %}
+      <div class="form-group" style="display:flex; flex-direction:column;">
+        {{ field.label_tag }}
+        {{ field }}
+        {% if field.errors %}
+          <span style="color:red; font-size:0.85rem;">{{ field.errors }}</span>
+        {% endif %}
+      </div>
+    {% endfor %}
+
+    <div style="grid-column: span 2; text-align:center; margin-top:1.5rem;">
+      <button type="submit" class="btn edit" style="width:160px;">✏️ Mettre à jour</button>
+      <a href="{% url 'liste_match' %}" class="btn danger" style="width:160px; margin-left:1rem;">↩️ Annuler</a>
+    </div>
+  </form>
+</div>
+
+<style>
+/* Responsive : une seule colonne sur mobile */
+@media (max-width:768px) {
+  form {
+    grid-template-columns: 1fr !important;
+  }
+}
+</style>
+{% endblock %}

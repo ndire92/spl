@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 style="text-align:center;">Rapport du match : {{ match.equipe_domicile.nom }} ⚽ vs ⚽ {{ match.equipe_exterieur.nom }}</h2>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <fieldset>
+        <legend>🟥 Sanctions</legend>
+        {{ sanctions_formset.management_form }}
+        {% for f in sanctions_formset %}
+            <div>{{ f.as_p }}</div>
+        {% empty %}
+            <p>Aucune sanction enregistrée.</p>
+        {% endfor %}
+    </fieldset>
+
+    <fieldset>
+        <legend>⚽ Buts</legend>
+        {{ buts_formset.management_form }}
+        {% for f in buts_formset %}
+            <div>{{ f.as_p }}</div>
+        {% empty %}
+            <p>Aucun but enregistré.</p>
+        {% endfor %}
+    </fieldset>
+
+    <fieldset>
+        <legend>🔄 Remplacements</legend>
+        {{ remplacements_formset.management_form }}
+        {% for f in remplacements_formset %}
+            <div>{{ f.as_p }}</div>
+        {% empty %}
+            <p>Aucun remplacement enregistré.</p>
+        {% endfor %}
+    </fieldset>
+
+    <div style="text-align:center; margin-top:20px;">
+        <button type="submit" style="padding:10px 20px; background:#333; color:white;">💾 Enregistrer</button>
+    </div>
+</form>
+{% endblock %}

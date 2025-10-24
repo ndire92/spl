@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block title %}Liste des rapports de match{% endblock %}
+{% block content %}
+<h1>Liste des rapports de match</h1>
+
+<table border="1" cellpadding="5" cellspacing="0">
+    <thead>
+        <tr>
+            <th>Match</th>
+            <th>Arbitre</th>
+            <th>Date du rapport</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for rapport in rapports %}
+        <tr>
+            <td>{{ rapport.match.equipe_domicile.nom }} vs {{ rapport.match.equipe_exterieur.nom }} ({{ rapport.match.date }})</td>
+            <td>{{ rapport.arbitre_a1.get_full_name|default:rapport.arbitre_a1.email }}</td>
+            <td>{{ rapport.date_rapport|date:"d/m/Y H:i" }}</td>
+            <td>
+                <a href="{% url 'creer_rapport_match' rapport.match.id %}">Voir / Modifier</a>
+                |
+                <a href="{% url 'pdf_rapport_match' rapport.id %}" target="_blank">PDF</a>
+            </td>
+        </tr>
+    {% empty %}
+        <tr>
+            <td colspan="4">Aucun rapport trouvé.</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+
+<a href="{% url 'arbitre_dashboard' %}">⬅️ Retour au dashboard</a>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="max-width:500px; margin:3rem auto; background:white; padding:2rem; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.1); text-align:center;">
+  <h2>🗑️ Supprimer l’équipe</h2>
+  <p>Voulez-vous vraiment supprimer l’équipe <strong>{{ equipe.nom }}</strong> ?</p>
+
+  <form method="POST">
+    {% csrf_token %}
+    <button type="submit" class="btn danger" style="margin-right:1rem;">Confirmer la suppression</button>
+    <a href="{% url 'liste_equipes' %}" class="btn">Annuler</a>
+  </form>
+</div>
+{% endblock %}

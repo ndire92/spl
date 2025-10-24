@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Détails du match</h1>
+
+<p><strong>Match :</strong> {{ match.equipe_domicile.nom }} vs {{ match.equipe_exterieur.nom }}</p>
+<p><strong>Catégorie :</strong> {{ match.categorie }}</p>
+<p><strong>Compétition :</strong> {{ match.competition }}</p>
+<p><strong>Date :</strong> {{ match.date }}</p>
+<p><strong>Heure :</strong> {{ match.heure }}</p>
+<p><strong>Stade :</strong> {{ match.stade }}, {{ match.ville }}</p>
+
+<hr>
+
+<h2>Rapports</h2>
+<table>
+  <tr>
+    <td>
+      {% if match.rapport_assesseur %}
+        <a href="{% url 'creer_rapport_assesseur' match.id %}">📄 Voir/Modifier Rapport Assesseur</a>
+      {% else %}
+        <a href="{% url 'creer_rapport_assesseur' match.id %}">📄 Créer Rapport Assesseur</a>
+      {% endif %}
+    </td>
+    <td>
+      {% if match.rapport_match %}
+        <a href="{% url 'creer_rapport_match' match.id %}">🧑‍⚖️ Voir/Modifier Rapport Arbitre</a>
+      {% else %}
+        <a href="{% url 'creer_rapport_match' match.id %}">🧑‍⚖️ Créer Rapport Arbitre</a>
+      {% endif %}
+    </td>
+  </tr>
+</table>
+
+{% endblock %}

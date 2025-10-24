@@ -1,0 +1,84 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Réinitialisation du mot de passe - SPL Sénégal</title>
+  <style>
+    body {
+      background-color: #f0f4f8;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .reset-box {
+      background-color: white;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 400px;
+    }
+    h2 {
+      color: #007a33;
+      margin-bottom: 20px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #007a33;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #005f26;
+    }
+    p {
+      font-size: 14px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="reset-box">
+    <h2>🔐 Réinitialisation du mot de passe</h2>
+    <p>Mot de passe oublié ? Saisis ton adresse e-mail ci-dessous et nous t’enverrons un lien pour le réinitialiser.</p>
+
+    <form method="POST">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Réinitialiser mon mot de passe</button>
+    </form>
+  </div>
+</body>
+</html>
+{% if reset_link %}
+  <div style="background:#e6ffe6; padding:10px; border-left:5px solid #007a33;">
+    ✅ Lien généré avec succès :<br>
+    <input type="text" value="{{ reset_link }}" readonly style="width:100%;">
+    <button onclick="copyLink()">📋 Copier le lien</button>
+  </div>
+{% else %}
+  <p>Aucun utilisateur trouvé avec cet email.</p>
+{% endif %}
+
+<script>
+function copyLink() {
+  const input = document.querySelector("input");
+  input.select();
+  document.execCommand("copy");
+  alert("Lien copié !");
+}
+</script>

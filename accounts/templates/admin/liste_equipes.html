@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}⚽ Liste des équipes{% endblock %}
+
+{% block content %}
+
+<h2 style="margin-bottom:1rem; color:#004080;">
+  ÉQUIPES : ({{ equipes|length }}) {{ categorie_active|default:"Toutes" }}
+</h2>
+
+<!-- Toolbar avec filtres et actions -->
+<section class="match-toolbar" style="padding:1rem; background:#f5f7fa; border-bottom:2px solid #ddd; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+
+  <!-- Formulaire de filtre -->
+  <form method="GET" style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;">
+    <input type="text" name="search" placeholder="🔍 Rechercher équipe..." value="{{ request.GET.search }}">
+    <button type="submit" style="background:#004080; color:white; border:none; padding:0.5rem 1rem; cursor:pointer; border-radius:4px;">Filtrer</button>
+  </form>
+
+  <!-- Actions rapides -->
+  <div class="match-actions" style="display:flex; gap:0.5rem;">
+    <a href="{% url 'ajouter_equipe' %}" style="background:#28a745; color:white; padding:0.5rem 1rem; text-decoration:none; border-radius:4px;">➕ Ajouter Équipe</a>
+    <a href="#" style="background:#17a2b8; color:white; padding:0.5rem 1rem; text-decoration:none; border-radius:4px;">🚀 Démarrer PSF</a>
+    <a href="{% url 'spl_dashboard' %}" style="background:#dc3545; color:white; padding:0.5rem 1rem; text-decoration:none; border-radius:4px;">↩️ Retourner</a>
+  </div>
+</section>
+
+<!-- Boutons de catégories -->
+<div class="categorie-buttons" style="margin:1rem 0; display:flex; flex-wrap:wrap; gap:0.5rem;">
+  {% for code, label in categories %}
+    <form method="GET" style="display:inline;">
+      <input type="hidden" name="categorie" value="{{ code }}">
+      <button type="submit" class="categorie-btn {% if request.GET.categorie == code %}active{% endif %}"
+              style="padding:0.5rem 1rem; border:1px solid #004080; background:{% if request.GET.categorie == code %}#004080{% else %}white{% endif %}; color:{% if request.GET.categorie == code %}white{% else %}#004080{% endif %}; border-radius:4px; cursor:pointer;">
+        {{ label }}
+      </button>
+    </form>
+  {% endfor %}
+</div>
+
+<!-- Grille des équipes -->
+<div class="equipe-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:1rem;">
+  {% for equipe in equipes %}
+    <div class="equipe-card" style="background:white; border:1px solid #ddd; border-radius:8px; padding:1rem; text-align:center; box-shadow:0 2px 4px rgba(0,0,0,0.1);">
+      <h3 style="margin-bottom:0.5rem; color:#004080;">{{ equipe.nom }}</h3>
+      <div class="actions" style="display:flex; justify-content:center; gap:0.5rem; margin-top:0.5rem;">
+        <a href="{% url 'modifier_equipe' equipe.id %}" style="color:blue; text-decoration:none;">✏️</a>
+        <a href="{% url 'supprimer_equipe' equipe.id %}" style="color:red; text-decoration:none;" onclick="return confirm('Voulez-vous vraiment supprimer cette équipe ?');">🗑️</a>
+        <a href="{% url 'details_equipe' equipe.id %}" style="color:green; text-decoration:none;">🔍</a>
+      </div>
+    </div>
+  {% empty %}
+    <p style="text-align:center; color:#777;">Aucune équipe trouvée.</p>
+  {% endfor %}
+</div>
+
+{% endblock %}

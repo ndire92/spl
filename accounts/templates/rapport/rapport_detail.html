@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5 mb-5">
+  <div class="text-center mb-4">
+    <h2 class="fw-bold text-uppercase text-primary">📄 Rapport du Match</h2>
+    <h4 class="text-muted">
+      {{ match.equipe_domicile.nom }} <span class="text-danger">vs</span> {{ match.equipe_exterieur.nom }}
+    </h4>
+    <p class="text-secondary">Date : {{ match.date|date:"d/m/Y" }} — Stade : {{ match.stade.nom }}</p>
+  </div>
+
+  <!-- Bloc général -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-header bg-gradient bg-primary text-white fw-bold">📋 Informations générales</div>
+    <div class="card-body">
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item">Arbitre principal : <strong>{{ rapport.arbitre_a1 }}</strong></li>
+        <li class="list-group-item">Service d’ordre présent : <strong>{{ rapport.service_ordre_present|yesno:"Oui,Non" }}</strong></li>
+        <li class="list-group-item">Secouristes présents : <strong>{{ rapport.secouristes_present|yesno:"Oui,Non" }}</strong></li>
+        <li class="list-group-item">Délégué présent : <strong>{{ rapport.delegue_present|yesno:"Oui,Non" }}</strong></li>
+        <li class="list-group-item">Match joué : <strong>{{ rapport.match_joue|yesno:"Oui,Non" }}</strong></li>
+  
+        <li class="list-group-item">Remarques générales : {{ rapport.remarques_arbitre }}</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Sanctions -->
+{% if rapport.sanctiondisciplinairematch_set.exists %}
+  <div class="card shadow-sm mb-4">
+    <div class="card-header bg-warning text-dark fw-bold">🟨 Sanctions disciplinaires</div>
+    <div class="card-body">
+      <table class="table table-bordered table-sm">
+        <thead class="table-light">
+          <tr>
+            <th>Joueur</th>
+            <th>Équipe</th>
+            <th>Type</th>
+            <th>Minute</th>
+            <th>Motif</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in rapport.sanctiondisciplinairematch_set.all %}
+          <tr>
+            <td>{{ s.nom.nom }}</td>
+            <td>{{ s.nom.equipe.nom }}</td>
+            <td>{{ s.get_type_carton_display }}</td>
+            <td>{{ s.minute }}’</td>
+            <td>{{ s.motifs }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endif %}
+
+
+  <!-- Buts -->
+  {% if match.rapportmatch.evenementbutmatch_set.exists %}
+  <div class="card shadow-sm mb-4">
+    <div class="card-header bg-success text-white fw-bold">🎯 Buts marqués</div>
+    <div class="card-body">
+      <table class="table table-bordered table-sm">
+        <thead class="table-light">
+          <tr>
+            <th>Joueur</th>
+            <th>Équipe</th>
+            <th>Minute</th>
+            <th>Remarque</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for b in rapport.evenementbutmatch_set.all %}
+          <tr>
+            <td>{{ b.nom.nom }}</td>
+            <td>{{ b.nom.equipe.nom }}</td>
+            <td>{{ b.minute }}’</td>
+            <td>{{ b.remarque }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Remplacements -->
+  {% if match.rapportmatch.evenementremplacementmatch_set.exists %}
+  <div class="card shadow-sm mb-4">
+    <div class="card-header bg-info text-white fw-bold">🔄 Remplacements</div>
+    <div class="card-body">
+      <table class="table table-bordered table-sm">
+        <thead class="table-light">
+          <tr>
+            <th>Sortant</th>
+            <th>Entrant</th>
+            <th>Équipe</th>
+            <th>Minute</th>
+            <th>Remarque</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in rapport.evenementremplacementmatch_set.all %}
+          <tr>
+            <td>{{ r.joueur_sortant.nom }}</td>
+            <td>{{ r.joueur_entrant.nom }}</td>
+            <td>{{ r.joueur_sortant.equipe.nom }}</td>
+            <td>{{ r.minute }}’</td>
+            <td>{{ r.remarque }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Bouton retour -->
+  <div class="text-center mt-4">
+    <a href="{% url 'creer_rapport_match' match.id %}" class="btn btn-outline-primary">
+      ✏️ Modifier le rapport
+    </a>
+  </div>
+</div>
+{% endblock %}

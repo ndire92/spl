@@ -1,0 +1,116 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>🔧 Tableau de bord SPL</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f0f4f8;
+      margin: 0;
+      padding: 20px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+    h1 {
+      color: #007a33;
+    }
+
+    .form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+
+.form-row {
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+}
+
+
+
+.form-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+
+
+.form-group label {
+  font-weight: bold;
+  margin-bottom: 6px;
+  color: #007a33;
+  font-size: 14px;
+}
+.icon-input .input-wrapper {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 5px 10px;
+  background-color: #fff;
+}
+
+.icon-input input,
+.icon-input select {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 14px;
+  padding: 8px;
+}
+  </style>
+</head>
+<body>
+<header>
+  <h2>✏️ Modifier l'utilisateur</h2>
+    <a href="{% url 'admin_dashboard' %}" class="btn secondary">← Retour au tableau de bord</a>
+ </header>
+<form method="POST" action="{% url 'update_user' user.id %}" class="form-grid">
+  {% csrf_token %}
+
+  <!-- Première ligne -->
+<!-- Première ligne -->
+<div class="form-row">
+  <div class="form-group">{{ form.username.label_tag }}{{ form.username }}</div>
+  <div class="form-group">{{ form.email.label_tag }}{{ form.email }}</div>
+  <div class="form-group">{{ form.role.label_tag }}{{ form.role }}</div>
+</div>
+
+<!-- Deuxième ligne -->
+<div class="form-row">
+  <div class="form-group">{{ form.first_name.label_tag }}{{ form.first_name }}</div>
+  <div class="form-group">{{ form.last_name.label_tag }}{{ form.last_name }}</div>
+  <div class="form-group">{{ form.password.label_tag }}{{ form.password }}</div>
+</div>
+
+<!-- Autres champs (1 ou 2 par ligne selon ton choix) -->
+<div class="form-row">
+  <div class="form-group">{{ form.date_naissance.label_tag }}{{ form.date_naissance }}</div>
+  <div class="form-group">{{ form.lieu_naissance.label_tag }}{{ form.lieu_naissance }}</div>
+</div>
+
+<div class="form-row">
+  <div class="form-group">{{ form.cra_s_cra.label_tag }}{{ form.cra_s_cra }}</div>
+  <div class="form-group">{{ form.telephone.label_tag }}{{ form.telephone }}</div>
+</div>
+
+<div class="form-row">
+  <div class="form-group">{{ form.cin.label_tag }}{{ form.cin }}</div>
+</div>
+  <!-- Boton -->
+  <div class="form-actions">
+    <button type="submit" class="btn success">💾 Enregistrer</button>
+  </div>
+</form>
+</body>
+</html>

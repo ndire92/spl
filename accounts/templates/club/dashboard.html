@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% load dict_filters %}
+{% block title %}⚽ Tableau de bord du Club{% endblock %}
+
+{% block content %}
+<style>
+  body { font-family: 'Segoe UI', sans-serif; background: #f7f9fc; color: #333; }
+  .dashboard { padding: 2rem; }
+  .card { background: white; border-radius: 12px; padding: 1.5rem 2rem; box-shadow: 0 3px 8px rgba(0,0,0,0.1); margin-bottom: 2rem; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 6px 14px rgba(0,0,0,0.12); }
+  h2, h3 { color: #004080; }
+  .btn { display: inline-block; background: #004080; color: white; padding: 0.6rem 1.2rem; border-radius: 6px; text-decoration: none; transition: background 0.3s ease; font-weight: 600; }
+  .btn:hover { background: #0066cc; }
+  table { width: 100%; border-collapse: collapse; margin-top: 1.2rem; border-radius: 8px; overflow: hidden; }
+  th, td { padding: 0.9rem; border-bottom: 1px solid #e0e0e0; text-align: center; }
+  th { background: #004080; color: white; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 0.5px; }
+  tr:nth-child(even) { background: #f8fbff; }
+  tr:hover { background: #eef4ff; }
+  td a { margin: 0 0.3rem; text-decoration: none; font-size: 1.1rem; }
+  td a:hover { opacity: 0.8; }
+  .actions a:first-child { color: #007bff; }
+  .actions a:last-child { color: #d9534f; }
+  .empty { text-align: center; padding: 1rem; color: #777; }
+</style>
+
+<div class="dashboard">
+  <div class="card">
+    <h2>🏟️ Tableau de bord du club</h2>
+    <p>Bienvenue, <b>{{ request.user.username }}</b> 👋</p>
+  </div>
+
+  <!-- Liste des équipes du club -->
+  <div class="card">
+    <h3>⚽ Mes équipes</h3>
+    <a href="{% url 'ajouter_equipe' %}" class="btn">➕ Ajouter une équipe</a>
+
+    {% if equipes %}
+      {% for equipe in equipes %}
+        <div class="card" style="margin-top:1rem;">
+          <h4>{{ equipe.nom }} — <small>{{ equipe.get_categorie_display }}</small></h4>
+          <a href="{% url 'ajouter_membre_equipe' equipe.id %}" class="btn">➕ Ajouter un membre</a>
+
+          {% with membres_dict|dict_get:equipe.id as membres %}
+            <table>
+              <thead>
+                <tr>
+                  <th>Nom</th>
+                  <th>Rôle</th>
+                  <th>Licence</th>
+                  <th>Maillot</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for membre in membres %}
+                  <tr>
+                    <td>{{ membre.nom }}</td>
+                    <td>{{ membre.get_role_display }}</td>
+                    <td>{{ membre.licence }}</td>
+                    <td>{{ membre.maillot|default:"-" }}</td>
+                    <td class="actions">
+                      <a href="{% url 'modifier_membre' membre.id %}" title="Modifier">✏️</a>
+                      <a href="{% url 'supprimer_membre' membre.id %}" title="Supprimer" onclick="return confirm('Supprimer ce membre ?');">🗑️</a>
+                    </td>
+                  </tr>
+                {% empty %}
+                  <tr><td colspan="5" class="empty">Aucun membre enregistré pour cette équipe.</td></tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          {% endwith %}
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="card">
+        <p>Vous n’avez pas encore enregistré votre équipe.</p>
+        <a href="{% url 'ajouter_equipe' %}" class="btn">Créer mon équipe</a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

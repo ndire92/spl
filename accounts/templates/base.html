@@ -1,0 +1,350 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}🏆 Fédération Sénégalaise de Football{% endblock %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: #f8f9fa;
+    }
+    header.spl-header {
+      background: #004080;
+      color: white;
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 4px solid #fcb900;
+      flex-wrap: wrap;
+    }
+    header h1 {
+      font-size: 1.3rem;
+      margin: 0;
+    }
+    nav.spl-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+    nav.spl-nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    nav.spl-nav a:hover {
+      text-decoration: underline;
+      color: #fcb900;
+    }
+    .user-info {
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+      flex-basis: 100%;
+      text-align: right;
+    }
+    @media (max-width: 768px) {
+      header.spl-header {
+        flex-direction: column;
+        text-align: center;
+      }
+      nav.spl-nav {
+        justify-content: center;
+      }
+      .user-info {
+        text-align: center;
+      }
+    }
+    main {
+      padding: 1.5rem;
+    }
+      body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f0f4f8;
+      margin: 0;
+      padding: 20px;
+    }
+  /* 🎨 Styles Header */
+  .spl-header {
+    background:#004080;
+    color:white;
+    padding:0.8rem 1rem;
+    border-bottom:4px solid #fcb900;
+  }
+
+  .spl-header .container {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    max-width:1200px;
+    margin:auto;
+  }
+
+  .spl-header .logo {
+    font-weight:bold;
+    font-size:1.2rem;
+    display:flex;
+    align-items:center;
+    gap:0.5rem;
+  }
+
+  .spl-nav {
+    display:flex;
+    gap:1rem;
+  }
+
+  .spl-nav a {
+    color:white;
+    text-decoration:none;
+    font-weight:500;
+    transition:0.2s;
+  }
+
+  .spl-nav a:hover {
+    color:#fcb900;
+  }
+
+  .user-info {
+    font-size:0.9rem;
+    font-style:italic;
+  }
+
+  /* 📱 Responsive : menu burger */
+  #menu-toggle {
+    display:none;
+  }
+
+  .menu-icon {
+    display:none;
+    font-size:1.5rem;
+    cursor:pointer;
+  }
+
+  @media(max-width:768px) {
+    .spl-header .container {
+      flex-wrap:wrap;
+    }
+
+    .menu-icon {
+      display:block;
+    }
+
+    .spl-nav {
+      display:none;
+      flex-direction:column;
+      width:100%;
+      margin-top:1rem;
+      background:#003060;
+      border-radius:8px;
+      padding:0.5rem;
+    }
+
+    #menu-toggle:checked + .menu-icon + .spl-nav {
+      display:flex;
+    }
+
+    .user-info {
+      margin-top:0.5rem;
+      width:100%;
+      text-align:right;
+    }
+  }
+  .form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+
+.form-row {
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+}
+
+
+
+.form-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+
+
+.form-group label {
+  font-weight: bold;
+  margin-bottom: 6px;
+  color: #007a33;
+  font-size: 14px;
+}
+.icon-input .input-wrapper {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 5px 10px;
+  background-color: #fff;
+}
+
+.icon-input input,
+.icon-input select {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 14px;
+  padding: 8px;
+}
+
+    .btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .btn.primary { background-color: #007a33; color: white; }
+    .btn.success { background-color: #28a745; color: white; }
+    .btn.edit { background-color: #ffc107; color: black; }
+    .btn.danger { background-color: #dc3545; color: white; }
+    .btn.logout { background-color: #555; color: white; }
+    .filters, .user-form, .user-list { margin-bottom: 30px; }
+    input, select {
+      padding: 8px;
+      margin: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      width: 200px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: white;
+    }
+    th, td {
+      padding: 10px;
+      border: 1px solid #ddd;
+      text-align: center;
+    }
+    .pagination {
+      margin-top: 15px;
+      text-align: center;
+    }
+    .pagination a {
+      margin: 0 5px;
+      text-decoration: none;
+      color: #007a33;
+    }
+    .alert {
+      background-color: #e0ffe0;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-left: 5px solid #28a745;
+    }
+   
+/* =======================
+   Modales
+======================= */
+.modal {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  overflow-y: auto;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 800px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.2);
+  position: relative;
+}
+
+.modal-title {
+  font-size: 22px;
+  color: #007a33;
+  margin-bottom: 20px;
+  text-align: center;
+}
+.close {
+  position: absolute;
+  top: 50px;
+  right: 50px;
+  font-size: 50px;
+  font-weight: bold;
+  color: #d40606ff;
+  cursor: pointer;
+  z-index: 1001;
+}
+  </style>
+</head>
+<body>
+<header class="spl-header">
+  <!-- Logo -->
+  <div class="logo">
+    <a href="{% url 'spl_dashboard' %}">
+      <img src="{% static 'images/logo_spl.png' %}" alt="Fédération Sénégalaise de Football" style="height:70px;">
+    </a>
+  </div>
+<div class="notification">
+<a href="{% url 'admin_pending_users' %}" class="bell">
+    🔔
+    {% if pending_users|length > 0 %}
+      <span class="badge">{{ pending_users|length }}</span>
+    {% endif %}
+</a>
+
+</div>
+
+<style>
+.bell {
+  position: relative;
+  display: inline-block;
+  font-size: 24px;
+  text-decoration: none;
+}
+.badge {
+  position: absolute;
+  top: -5px;
+  right: -10px;
+  background: red;
+  color: white;
+  border-radius: 50%;
+  padding: 2px 6px;
+  font-size: 12px;
+  font-weight: bold;
+}
+</style>
+
+
+  <nav class="spl-nav">
+      <a href="{% url 'spl_dashboard' %}">🏠 Tableau du Bureau</a>
+      <a href="{% url 'liste_equipes' %}">⚽ Équipes</a>
+      <a href="{% url 'membres_par_equipe' %}">👥 Membres</a>
+      <a href="{% url 'liste_match' %}">📅 Matches</a>
+      <a href="{% url 'admin_dashboard' %}">🧑 Utilisateurs</a>
+ 
+<div class="user-info">
+  👤 <span>Connecté :</span> <strong>{{ request.user.get_full_name|default:request.user.username }}</strong>
+</div>
+ </nav>
+</header>
+
+
+<main>
+  {% block content %}{% endblock %}
+</main>
+
+</body>
+</html>

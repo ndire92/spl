@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block title %}⚽ Liste des équipes{% endblock %}
+
+{% block content %}
+<div class="spl-layout" style="display:flex; gap:1rem;">
+  <!-- Colonne gauche : liste des équipes -->
+<div class="equipe-sidebar" style="width:250px; background:#f4f4f4; padding:1rem; border-radius:8px;">
+  <h3 style="margin-top:0; color:#004080;">
+    ⚽ ÉQUIPES ({{ equipes|length }})
+  </h3>
+
+  <!-- Barre de recherche -->
+  <form method="GET" style="margin-bottom:1rem;">
+    <input type="text" name="search" placeholder="🔍 Rechercher..." class="search-bar" 
+           style="width:100%; padding:0.5rem; border:1px solid #ccc; border-radius:4px;">
+  </form>
+
+  <!-- Liste des équipes -->
+  <ul class="equipe-list" style="list-style:none; padding:0; margin:0;">
+    {% for equipe in equipes %}
+      <li style="margin-bottom:0.5rem;">
+        <a href="?equipe={{ equipe.id }}" 
+           class="{% if equipe.id == equipe_active %}active{% endif %}"
+           style="display:block; padding:0.5rem; border-radius:4px; text-decoration:none; color:#004080; {% if equipe.id == equipe_active %}background:#004080; color:white;{% endif %}">
+          {{ equipe.nom }}
+        </a>
+      </li>
+    {% empty %}
+      <li style="color:#777; font-style:italic;">Aucune équipe trouvée</li>
+    {% endfor %}
+  </ul>
+</div>
+
+
+  <!-- Colonne droite : membres de l’équipe sélectionnée -->
+  <div class="membre-panel" style="flex:1; background:white; padding:1rem; border-radius:8px; box-shadow:0 2px 4px rgba(0,0,0,0.1);">
+    {% if equipe_active %}
+      <h3>👥 Membres de l’équipe</h3>
+<!-- Sous le tableau des joueurs -->
+
+      <!-- Liste des joueurs -->
+      <h4>🎽 Joueurs</h4>
+      <table style="width:100%; border-collapse:collapse; margin-bottom:1rem;">
+        <tr style="background:#004080; color:white; text-align:left;">
+          <th style="padding:8px;">N° Maillot</th>
+          <th style="padding:8px;">Nom</th>
+          <th style="padding:8px;">Licence</th>
+          <th style="padding:8px;">Action</th>
+        </tr>
+        {% for j in joueurs %}
+          <tr style="border-bottom:1px solid #ddd;">
+            <td style="padding:8px;">{{ j.maillot }}</td>
+            <td style="padding:8px;">{{ j.nom }}</td>
+            <td style="padding:8px;">{{ j.licence }}</td>
+            <td style="padding:8px;">
+              <a href="{% url 'modifier_membre' j.id %}">✏️</a>
+              <a href="{% url 'supprimer_membre' j.id %}">🗑️</a>
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="4" style="padding:8px; text-align:center; color:#777;">Aucun joueur</td></tr>
+        {% endfor %}
+      </table>
+<div style="margin-top:0.5rem; text-align:right;">
+  <a href="{% url 'ajouter_membre' %}?equipe={{ equipe_active }}&role=joueur" 
+     style="background:#007bff; color:white; padding:6px 12px; border-radius:4px; text-decoration:none;">
+    ➕ Ajouter un joueur
+  </a>
+</div>
+      <!-- Liste des officiels -->
+
+      <h4>📋 Officiels</h4>
+      <!-- Sous le tableau des officiels -->
+
+      <table style="width:100%; border-collapse:collapse;">
+        <tr style="background:#004080; color:white; text-align:left;">
+          <th style="padding:8px;">Nom</th>
+          <th style="padding:8px;">Rôle</th>
+          <th style="padding:8px;">Licence</th>
+          <th style="padding:8px;">Action</th>
+        </tr>
+        {% for o in officiels %}
+          <tr style="border-bottom:1px solid #ddd;">
+            <td style="padding:8px;">{{ o.nom }}</td>
+            <td style="padding:8px;">{{ o.get_role_display }}</td>
+            <td style="padding:8px;">{{ o.licence }}</td>
+            <td style="padding:8px;">
+              <a href="{% url 'modifier_membre' o.id %}">✏️</a>
+              <a href="{% url 'supprimer_membre' o.id %}">🗑️</a>
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="4" style="padding:8px; text-align:center; color:#777;">Aucun officiel</td></tr>
+        {% endfor %}
+      </table>
+      <div style="margin-top:0.5rem; text-align:right;">
+  <a href="{% url 'ajouter_membre' %}?equipe={{ equipe_active }}" 
+     style="background:#007bff; color:white; padding:6px 12px; border-radius:4px; text-decoration:none;">
+    ➕ Ajouter un officiel
+  </a>
+</div>
+    {% else %}
+      <p style="color:#777;">➡️ Sélectionne une équipe pour voir ses membres.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

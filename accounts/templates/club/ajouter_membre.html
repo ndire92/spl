@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Ajouter un membre – {{ equipe.nom }}{% endblock %}
+{% block content %}
+
+<div class="card" style="background:white; border-radius:12px; padding:1.5rem; box-shadow:0 3px 8px rgba(0,0,0,0.1); max-width:600px; margin:auto;">
+  <h2>➕ Ajouter un membre à <b>{{ equipe.nom }}</b></h2>
+
+  <form method="POST">
+    {% csrf_token %}
+    <table style="width:100%;">
+      {{ form.as_table }}
+    </table>
+
+    <div style="margin-top:1rem; text-align:right;">
+      <button type="submit" style="background:#004080; color:white; border:none; padding:0.6rem 1.2rem; border-radius:6px;">✅ Enregistrer</button>
+      <a href="{% url 'club_dashboard' %}" style="margin-left:1rem; text-decoration:none; color:#555;">⬅ Retour</a>
+    </div>
+  </form>
+</div>
+
+{% endblock %}

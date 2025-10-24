@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Mot de passe oublié - SPL Sénégal</title>
+  <style>
+    body { font-family: 'Segoe UI'; background: #f0f4f8; display: flex; justify-content: center; align-items: center; height: 100vh; }
+    .box { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); width: 500px; text-align: center; }
+    input { width: 100%; padding: 10px; margin-top: 10px; border: 1px solid #ccc; border-radius: 5px; }
+    button { margin-top: 10px; padding: 10px 20px; background: #007a33; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    button:hover { background: #005f26; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>📩 Lien de réinitialisation généré</h2>
+{% if reset_link %}
+  <div class="box">
+    <h2>📩 Réinitialisation prête</h2>
+    <p>Mot de passe oublié pour <strong>{{ email }}</strong> ?</p>
+    <form action="{{ reset_link }}" method="get">
+      <button type="submit">🔐 Réinitialiser maintenant</button>
+    </form>
+    <p class="info">Ce lien est temporaire. Clique sur le bouton pour définir un nouveau mot de passe.</p>
+  </div>
+{% else %}
+  <p>Aucun utilisateur trouvé avec cet email.</p>
+{% endif %}
+  </div>
+
+  <script>
+    function copyLink() {
+      const input = document.getElementById("resetLink");
+      input.select();
+      document.execCommand("copy");
+      alert("Lien copié !");
+    }
+  </script>
+</body>
+</html>

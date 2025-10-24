@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}✏️ Utilisateurs en attente d’activation<{% endblock %}
+
+{% block content %}
+<h2>👥 Utilisateurs en attente d’activation</h2>
+
+{% if pending_users %}
+  <table border="1" cellpadding="8" cellspacing="0" style="width:100%; border-collapse:collapse;">
+    <thead style="background:#007a33; color:white;">
+      <tr>
+        <th>Nom</th>
+        <th>Email</th>
+        <th>Rôle</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for user in pending_users %}
+      <tr>
+        <td>{{ user.first_name }} {{ user.last_name }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ user.get_role_display }}</td>
+    
+<td class="actions">
+  <div class="action-buttons">
+    <!-- Activer/Désactiver -->
+    <form method="POST" action="{% url 'toggle_user' user.id %}" style="display:inline;">
+      {% csrf_token %}
+      <button type="submit" class="btn" title="Activer/Désactiver">🚫 activer</button>
+    </form>
+  </div>
+</td>
+ 
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>Aucun utilisateur en attente.</p>
+{% endif %}
+{% endblock %}

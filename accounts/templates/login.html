@@ -1,0 +1,118 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Connexion - SPL Sénégal</title>
+  <link rel="stylesheet" href="{% static 'css/login.css' %}">
+  <style>
+    body {
+      background-color: #f0f4f8;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .login-container {
+      background-color: white;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 350px;
+    }
+    .logo {
+      width: 100px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      color: #007a33;
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #007a33;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #005f26;
+    }
+    .message {
+      padding: 10px;
+      margin-bottom: 15px;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+    .error {
+      background-color: #f8d7da;
+      color: #721c24;
+    }
+    .success {
+      background-color: #d4edda;
+      color: #155724;
+    }
+    .forgot {
+      display: block;
+      margin-top: 10px;
+      color: #007a33;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <img src="{% static 'images/fsf_logo.png' %}" alt="Logo FSF" class="logo">
+    <h1>FÉDÉRATION SÉNÉGALAISE DE FOOTBALL</h1>
+    <h2>🔐 Connexion</h2>
+
+    <!-- Affichage des messages -->
+    {% if messages %}
+      {% for message in messages %}
+        <div class="message {% if message.tags %}{{ message.tags }}{% endif %}">
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endif %}
+
+    {% if form.errors %}
+      <div class="message error">
+        Identifiant ou mot de passe incorrect.
+      </div>
+    {% endif %}
+
+    <form method="POST">
+      {% csrf_token %}
+      <input type="email" name="email" placeholder="Adresse email" required>
+      <input type="password" name="password" placeholder="Mot de passe" required>
+      <button type="submit">🔐 Connexion</button>
+    </form>
+
+    <a href="{% url 'password_reset' %}" class="forgot">Mot de passe oublié ?</a>
+    
+    {% if not user.is_authenticated %}
+      <a href="{% url 'public_register' %}" class="forgot">📝 Créer un compte</a>
+    {% elif user.role == 'admin' %}
+      <a href="{% url 'register_user' %}" class="forgot">👤 Créer un compte (Admin)</a>
+    {% endif %}
+    
+  </div>
+</body>
+</html>

@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<h1>Rapport de l’assesseur : {{ match.equipe_domicile.nom }} vs {{ match.equipe_exterieur.nom }}</h1>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <fieldset>
+        <legend>Informations générales</legend>
+        {{ form.non_field_errors }}
+        <div>
+            {{ form.match.label_tag }} {{ form.match }}
+        </div>
+        <div>
+            {{ form.assesseur.label_tag }} {{ form.assesseur }}
+        </div>
+        <div>
+            {{ form.equipe_domicile.label_tag }} {{ form.equipe_domicile }}
+        </div>
+        <div>
+            {{ form.equipe_exterieur.label_tag }} {{ form.equipe_exterieur }}
+        </div>
+    </fieldset>
+
+    <hr>
+
+    <!-- NOTES DES ARBITRES -->
+    <fieldset>
+        <legend>Notes sur 20</legend>
+        <div>
+            {{ form.note_arbitre_a1.label_tag }} {{ form.note_arbitre_a1 }}
+        </div>
+        <div>
+            {{ form.note_assistant1.label_tag }} {{ form.note_assistant1 }}
+        </div>
+        <div>
+            {{ form.note_assistant2.label_tag }} {{ form.note_assistant2 }}
+        </div>
+        <div>
+            {{ form.note_quatrieme.label_tag }} {{ form.note_quatrieme }}
+        </div>
+    </fieldset>
+
+    <hr>
+
+    <!-- COMMENTAIRES DES ARBITRES -->
+    <fieldset>
+        <legend>Commentaires détaillés</legend>
+        <div>
+            {{ form.commentaire_a1.label_tag }} {{ form.commentaire_a1 }}
+        </div>
+        <div>
+            {{ form.commentaire_assistant1.label_tag }} {{ form.commentaire_assistant1 }}
+        </div>
+        <div>
+            {{ form.commentaire_assistant2.label_tag }} {{ form.commentaire_assistant2 }}
+        </div>
+        <div>
+            {{ form.commentaire_quatrieme.label_tag }} {{ form.commentaire_quatrieme }}
+        </div>
+    </fieldset>
+
+    <hr>
+
+    <!-- SYNTHESE -->
+    <fieldset>
+        <legend>Commentaires généraux</legend>
+        <div>
+            {{ form.commentaire_general.label_tag }} {{ form.commentaire_general }}
+        </div>
+        <div>
+            {{ form.incidents.label_tag }} {{ form.incidents }}
+        </div>
+        <div>
+            {{ form.recommandations.label_tag }} {{ form.recommandations }}
+        </div>
+    </fieldset>
+
+    <hr>
+
+    <!-- SANCTIONS -->
+    <fieldset>
+        <legend>Sanctions disciplinaires</legend>
+        {{ sanction_formset.management_form }}
+        {% for form in sanction_formset %}
+            <div style="border:1px solid #ccc; padding:5px; margin-bottom:5px;">
+                <div>
+                    {{ form.joueur_dossard.label_tag }} {{ form.joueur_dossard }}
+                </div>
+                <div>
+                    {{ form.type_carton.label_tag }} {{ form.type_carton }}
+                </div>
+                <div>
+                    {{ form.minute.label_tag }} {{ form.minute }}
+                </div>
+                <div>
+                    {{ form.motifs.label_tag }} {{ form.motifs }}
+                </div>
+            </div>
+        {% endfor %}
+    </fieldset>
+
+    <hr>
+
+    <!-- BUTS -->
+    <fieldset>
+        <legend>Buts marqués</legend>
+        {{ but_formset.management_form }}
+        {% for form in but_formset %}
+            <div style="border:1px solid #ccc; padding:5px; margin-bottom:5px;">
+                <div>
+                    {{ form.joueur_dossard.label_tag }} {{ form.joueur_dossard }}
+                </div>
+                <div>
+                    {{ form.minute.label_tag }} {{ form.minute }}
+                </div>
+                <div>
+                    {{ form.remarque.label_tag }} {{ form.remarque }}
+                </div>
+            </div>
+        {% endfor %}
+    </fieldset>
+
+    <hr>
+
+    <!-- REMPLACEMENTS -->
+    <fieldset>
+        <legend>Remplacements</legend>
+        {{ remplacement_formset.management_form }}
+        {% for form in remplacement_formset %}
+            <div style="border:1px solid #ccc; padding:5px; margin-bottom:5px;">
+                <div>
+                    {{ form.joueur_sortant.label_tag }} {{ form.joueur_sortant }}
+                </div>
+                <div>
+                    {{ form.joueur_entrant.label_tag }} {{ form.joueur_entrant }}
+                </div>
+                <div>
+                    {{ form.minute.label_tag }} {{ form.minute }}
+                </div>
+                <div>
+                    {{ form.remarque.label_tag }} {{ form.remarque }}
+                </div>
+            </div>
+        {% endfor %}
+    </fieldset>
+
+    <hr>
+
+    <button type="submit">Enregistrer le rapport de l’assesseur</button>
+</form>
+
+{% endblock %}

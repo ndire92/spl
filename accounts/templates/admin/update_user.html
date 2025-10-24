@@ -1,0 +1,7 @@
+<h2>✏️ Modifier l’utilisateur {{ user.username }}</h2>
+<form method="POST">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit" class="btn success">Mettre à jour</button>
+  <a href="{% url 'admin_dashboard' %}" class="btn">Annuler</a>
+</form>

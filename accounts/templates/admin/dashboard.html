@@ -1,0 +1,300 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+  {% if messages %}
+    <div class="messages">
+      {% for message in messages %}
+        <div class="alert">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <!-- 🔍 Filtrer et rechercher -->
+  <section class="filters">
+    <form method="GET">
+      <select name="role" onchange="this.form.submit()">
+        <option value="">-- Tous les rôles --</option>
+        <option value="admin" {% if role_filter == 'admin' %}selected{% endif %}>Administrateur</option>
+        <option value="club" {% if role_filter == 'club' %}selected{% endif %}>Club</option>
+        <option value="arbitre" {% if role_filter == 'arbitre' %}selected{% endif %}>Arbitre</option>
+        <option value="assesseur" {% if role_filter == 'assesseur' %}selected{% endif %}>Assesseur</option>
+      </select>
+      <input type="text" name="search" placeholder="Rechercher un utilisateur" value="{{ search_query }}">
+      <button type="submit" class="btn">🔍</button>
+    </form>
+  </section>
+
+  <!-- ➕ Bouton pour ouvrir la modale -->
+  <button id="show-modal-btn" class="btn primary">➕ Ajouter un utilisateur</button>
+
+  <!-- 🧾 Modale d'inscription -->
+<div id="register-modal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">×</span>
+    <h2>➕ Inscription utilisateur SPL</h2>
+<form method="POST" action="{% url 'create_user' %}" class="form-grid">
+  {% csrf_token %}
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+
+  <div class="form-row">
+    <div class="form-group icon-input">
+      <label>📛 Nom</label>
+      <div class="input-wrapper">
+        <input type="text" name="last_name" placeholder="Nom" required>
+      </div>
+    </div>
+    <div class="form-group icon-input">
+      <label>🧍 Prénom</label>
+      <div class="input-wrapper">
+        <input type="text" name="first_name" placeholder="Prénom" required>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group icon-input">
+      <label>👤 Nom d'utilisateur</label>
+      <div class="input-wrapper">
+        <input type="text" name="username" placeholder="Nom d'utilisateur" required>
+      </div>
+    </div>
+    <div class="form-group icon-input">
+      <label>📧 Email</label>
+      <div class="input-wrapper">
+        <input type="email" name="email" placeholder="Adresse email" required>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group icon-input">
+      <label>🔒 Mot de passe</label>
+      <div class="input-wrapper">
+        <input type="password" name="password" placeholder="Mot de passe" required>
+      </div>
+    </div>
+    <div class="form-group icon-input">
+      <label>🎖️ Rôle</label>
+      <div class="input-wrapper">
+        <select name="role" required>
+          <option value="">-- Sélectionner --</option>
+          <option value="admin">Administrateur</option>
+          <option value="club">Club</option>
+          <option value="arbitre">Arbitre</option>
+          <option value="assesseur">Assesseur</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group icon-input">
+      <label>🎂 Date de naissance</label>
+      <div class="input-wrapper">
+        <input type="text" name="date_naissance" placeholder="jj/mm/aaaa">
+      </div>
+    </div>
+    <div class="form-group icon-input">
+      <label>📍 Lieu de naissance</label>
+      <div class="input-wrapper">
+        <input type="text" name="lieu_naissance" placeholder="Lieu de naissance">
+      </div>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group icon-input">
+      <label>🏟️ CRAS / SCRA</label>
+      <div class="input-wrapper">
+        <input type="text" name="cra_s_cra" placeholder="CRAS / SCRA">
+      </div>
+    </div>
+    <div class="form-group icon-input">
+      <label>📱 Téléphone</label>
+      <div class="input-wrapper">
+        <input type="text" name="telephone" placeholder="Numéro de téléphone">
+      </div>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group icon-input">
+      <label>🆔 CNI</label>
+      <div class="input-wrapper">
+        <input type="text" name="cin" placeholder="Numéro de CNI">
+      </div>
+    </div>
+  </div>
+
+  <button type="submit" class="btn success">✅ Créer l’utilisateur</button>
+</form>
+  </div>
+</div>
+<div id="edit-modal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeEditModal()">×</span>
+    
+    <div id="edit-form-container">
+      <!-- Formulaire chargé dynamiquement ici -->
+    </div>
+  </div>
+</div>--
+<div id="edit-modal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeEditModal()">×</span>
+    <h2 class="modal-title">✏️ Modifier l’utilisateur</h2>
+    <div class="modal-body">
+      <form method="POST" action="{% url 'update_user' user.id %}" class="form-grid">
+        {% csrf_token %}
+        <!-- tes lignes de champs ici -->
+        <button type="submit" class="btn success">💾 Enregistrer</button>
+      </form>
+    </div>
+  </div>
+</div>
+ <section class="user-list">
+  <h2>👥 Gestion des utilisateurs</h2>
+
+  {% if page_obj %}
+    <table class="user-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Nom</th>
+          <th>Prénom</th>
+          <th>Email</th>
+          <th>Téléphone</th>
+          <th>CIN</th>
+          <th>Date de naissance</th>
+          <th>Lieu de naissance</th>
+          <th>CRA / S.CRA</th>
+          <th>Rôle</th>
+          <th>Statut</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for user in page_obj %}
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ user.last_name|default:"-" }}</td>
+            <td>{{ user.first_name|default:"-" }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.telephone|default:"-" }}</td>
+            <td>{{ user.cin|default:"-" }}</td>
+            <td>
+              {% if user.date_naissance %}
+                {{ user.date_naissance|date:"d/m/Y" }}
+              {% else %}
+                -
+              {% endif %}
+            </td>
+            <td>{{ user.lieu_naissance|default:"-" }}</td>
+            <td>{{ user.cra_s_cra|default:"-" }}</td>
+            <td>{{ user.get_role_display }}</td>
+            <td>
+              {% if user.is_active %}
+                <span class="status active">✅ Actif</span>
+              {% else %}
+                <span class="status inactive">❌ Inactif</span>
+              {% endif %}
+            </td>
+<td class="actions">
+  <div class="action-buttons">
+    <!-- Activer/Désactiver -->
+    <form method="POST" action="{% url 'toggle_user' user.id %}" style="display:inline;">
+      {% csrf_token %}
+      <button type="submit" class="btn" title="Activer/Désactiver">🚫</button>
+    </form>
+
+    <!-- Modifier -->
+    <button class="btn edit" onclick="openEditModal({{ user.id }})" title="Modifier">✏️</button>
+
+    <!-- Supprimer -->
+    <form method="POST" action="{% url 'delete_user' user.id %}" style="display:inline;" onsubmit="return confirm('Voulez-vous vraiment supprimer {{ user.first_name }} {{ user.last_name }} ?');">
+      {% csrf_token %}
+      <button type="submit" class="btn danger" title="Supprimer">🗑️</button>
+    </form>
+  </div>
+</td>
+
+
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <!-- 📄 Pagination -->
+    <div class="pagination">
+      {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}{% if role_filter %}&role={{ role_filter }}{% endif %}{% if search_query %}&search={{ search_query }}{% endif %}">
+          ← Précédent
+        </a>
+      {% endif %}
+      
+      <span>Page {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+      
+      {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}{% if role_filter %}&role={{ role_filter }}{% endif %}{% if search_query %}&search={{ search_query }}{% endif %}">
+          Suivant →
+        </a>
+      {% endif %}
+    </div>
+  {% else %}
+    <p class="empty">Aucun utilisateur trouvé.</p>
+  {% endif %}
+</section>
+
+
+  <script>
+    const modal = document.getElementById('register-modal');
+    const btn = document.getElementById('show-modal-btn');
+    btn.addEventListener('click', () => {
+      modal.style.display = 'flex';
+    });
+    function closeModal() {
+      modal.style.display = 'none';
+    }
+  </script>
+<script>
+function openEditModal(userId) {
+  fetch(`/load-user-form/${userId}/`)
+    .then(response => response.text())
+    .then(html => {
+      document.getElementById('edit-form-container').innerHTML = html;
+      document.getElementById('edit-modal').style.display = 'flex';
+    });
+}
+
+function closeEditModal() {
+  document.getElementById('edit-modal').style.display = 'none';
+}
+</script>
+<style>
+.actions {
+  display: flex;
+  justify-content: center; /* centre les icônes dans la cellule */
+  gap: 8px; /* espace entre les icônes */
+}
+
+.action-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2em;
+  padding: 0;
+}
+
+</style>
+{% endblock %}

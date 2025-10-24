@@ -1,0 +1,114 @@
+<!-- templates/partials/header.html -->
+<header class="spl-header">
+  <div class="container">
+    <div class="logo">
+      🏆 <span>FSF - Tableau SPL</span>
+    </div>
+
+    <!-- Menu Burger pour mobile -->
+    <input type="checkbox" id="menu-toggle">
+    <label for="menu-toggle" class="menu-icon">☰</label>
+
+    <!-- Navigation -->
+    <nav class="spl-nav">
+      <a href="{% url 'spl_dashboard' %}">🏠 Tableau du Bureau</a>
+      <a href="{% url 'liste_equipes' %}">⚽ Équipes</a>
+      <a href="{% url 'liste_membres' %}">👥 Membres</a>
+      <a href="{% url 'liste_match' %}">📅 Matches</a>
+      <a href="{% url 'admin_dashboard' %}">🧑 Utilisateurs</a>
+    </nav>
+
+    <!-- User info -->
+    <div class="user-info">
+      👤 {{ request.user.get_full_name }}
+    </div>
+  </div>
+</header>
+
+<style>
+  /* 🎨 Styles Header */
+  .spl-header {
+    background:#004080;
+    color:white;
+    padding:0.8rem 1rem;
+    border-bottom:4px solid #fcb900;
+  }
+
+  .spl-header .container {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    max-width:1200px;
+    margin:auto;
+  }
+
+  .spl-header .logo {
+    font-weight:bold;
+    font-size:1.2rem;
+    display:flex;
+    align-items:center;
+    gap:0.5rem;
+  }
+
+  .spl-nav {
+    display:flex;
+    gap:1rem;
+  }
+
+  .spl-nav a {
+    color:white;
+    text-decoration:none;
+    font-weight:500;
+    transition:0.2s;
+  }
+
+  .spl-nav a:hover {
+    color:#fcb900;
+  }
+
+  .user-info {
+    font-size:0.9rem;
+    font-style:italic;
+  }
+
+  /* 📱 Responsive : menu burger */
+  #menu-toggle {
+    display:none;
+  }
+
+  .menu-icon {
+    display:none;
+    font-size:1.5rem;
+    cursor:pointer;
+  }
+
+  @media(max-width:768px) {
+    .spl-header .container {
+      flex-wrap:wrap;
+    }
+
+    .menu-icon {
+      display:block;
+    }
+
+    .spl-nav {
+      display:none;
+      flex-direction:column;
+      width:100%;
+      margin-top:1rem;
+      background:#003060;
+      border-radius:8px;
+      padding:0.5rem;
+    }
+
+    #menu-toggle:checked + .menu-icon + .spl-nav {
+      display:flex;
+    }
+
+    .user-info {
+      margin-top:0.5rem;
+      width:100%;
+      text-align:right;
+    }
+  }
+</style>

@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}📋 Détails de l'Officiel{% endblock %}
+
+{% block content %}
+  <section style="padding: 1rem; background: #f5f7fa; border-bottom: 2px solid #ddd;">
+    <h2>{{ official.first_name }} {{ official.last_name }} ({{ official.role }})</h2>
+    <p><strong>Nombre total de matchs dirigés :</strong> {{ match_count }}</p>
+
+    <h3>Matchs dirigés par rôle :</h3>
+    <ul>
+      <li><strong>Arbitre principal :</strong> {{ count_arbitre }}</li>
+      <li><strong>Assesseur :</strong> {{ count_assesseur }}</li>
+      <li><strong>Assistant 1 :</strong> {{ count_assistant_1 }}</li>
+      <li><strong>Assistant 2 :</strong> {{ count_assistant_2 }}</li>
+    </ul>
+  </section>
+
+  <a href="{% url 'liste_match' %}" class="btn-back">Retour à la liste des matchs</a>
+{% endblock %}
+<style>
+  .btn-back {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.5rem 1rem;
+    background-color: #004080;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+  }
+  .btn-back:hover {
+    background-color: #003366;
+  }
